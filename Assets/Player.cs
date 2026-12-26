@@ -22,14 +22,14 @@ public class Player : MonoBehaviour
         float horizontal_M = Input.GetAxis("Mouse X"); // оберт ліво/право
         float vertical_M = Input.GetAxis("Mouse Y"); // оберт вгору/вниз
 
-        // Обчислюємо напрямок погляду
+        // Обчислюємо напрямок погляду //
 
         // Горизонтальний кут + горизонтальне обертання * чутливість миші
         yaw += horizontal_M * mouseSens;
         // Те саме, що вгорі, але вертикально і з обмеженням
         pitch = Mathf.Clamp(pitch - vertical_M * mouseSens, -85f, 85f);
 
-        // Рух у напрямку горизонтального повороту камери
+        // Рух у напрямку горизонтального повороту камери //
 
         // В move зберігаємо вектор утворений з напрямку зору та напрямку руху
         Vector3 move = Quaternion.Euler(0, yaw, 0) * new Vector3(horizontal, 0, vertical);
